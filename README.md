@@ -1,8 +1,6 @@
 # GradeLens
 GradeLens is a web-based grading and feedback system built with React, Spring Boot, and a relational database. It helps teachers manage rubrics, grade student submissions, and provide feedback while allowing students to track their scores and progress. Optional AI features assist with feedback and scoring suggestions.
 
-# GradeLens
-
 ## Summary
 
 GradeLens is a grading and feedback system that helps teachers grade student work using rubrics. Teachers set the criteria, points, and comments for each part of the work. The system calculates the scores automatically and shows students their score breakdown and feedback.
