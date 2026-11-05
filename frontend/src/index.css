@@ -1,0 +1,27 @@
+:root {
+  --bg: #f2f8fe;
+  --surface: #ffffff;
+  --ink: #0f1b2d;
+  --muted: #62718a;
+  --line: #dde8f4;
+  --accent: #3a78e0;
+  --accent-dark: #2a62c4;
+  --accent-soft: #e1eefc;
+  --sky: #8cc8f5;
+  --danger: #b91c1c;
+  --danger-soft: #fee2e2;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
