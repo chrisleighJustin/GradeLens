@@ -2,7 +2,7 @@ import { useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { NAV_ITEMS } from "../config/navigation";
-import { ROLE_LABEL } from "../config/roles";
+import { ROLE_LABEL } from "../config/roles"; 
 import Icon from "../components/Icon";
 import "../styles/dashboard.css";
 
@@ -61,16 +61,20 @@ export default function DashboardLayout() {
       {open && <div className="dl-scrim" onClick={() => setOpen(false)} />}
 
       <div className="dl-main">
-        <header className="dl-topbar">
-          <button
-            className="dl-icon-btn dl-menu-btn"
-            onClick={() => setOpen(true)}
-            aria-label="Open navigation"
-          >
-            <Icon name="menu" />
-          </button>
+        
+      <header className="dl-topbar">
+        <button
+          className="dl-icon-btn dl-menu-btn"
+          onClick={() => setOpen(true)}
+          aria-label="Open navigation"
+        >
+        <Icon name="menu" />
+        </button>
+
           <span className="dl-dept">{user.department}</span>
+
         </header>
+
         <main className="dl-content">
           <Outlet />
         </main>

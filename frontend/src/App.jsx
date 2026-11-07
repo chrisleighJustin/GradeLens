@@ -11,6 +11,7 @@ import Unauthorized from "./pages/shared/Unauthorized";
 import ProtectedRoute from "./components/ProtectedRoute";
 import RoleRoute from "./components/RoleRoute";
 import DashboardLayout from "./layouts/DashboardLayout";
+import NotificationPanel from "./components/notifications/NotificationPanel";
 import { ROLES } from "./config/roles";
 
 export default function App() {
@@ -35,6 +36,10 @@ export default function App() {
 
         <Route element={<RoleRoute allow={[ROLES.STUDENT]} />}>
           <Route path="/student" element={<StudentDashboard />} />
+          <Route
+            path="/student/notifications"
+            element={<NotificationPanel />}
+          />
           <Route path="/student/*" element={<ComingSoon />} />
         </Route>
       </Route>
