@@ -12,6 +12,8 @@ import Register from "./pages/auth/Register";
 import TeacherDashboard from "./pages/teacher/TeacherDashboard";
 import StudentDashboard from "./pages/student/StudentDashboard";
 import AdminDashboard from "./pages/admin/AdminDashboard";
+import ProtectedRoute from "./components/ProtectedRoute";
+import Profile from "./pages/profile/Profile";
 
 export default function App() {
   return (
@@ -40,6 +42,13 @@ export default function App() {
           <Route element={<RoleRoute allow={["ADMIN"]} />}>
             <Route element={<DashboardLayout />}>
               <Route path="/admin/dashboard" element={<AdminDashboard />} />
+            </Route>
+          </Route>
+
+          {/* Any signed-in user */}
+          <Route element={<ProtectedRoute />}>
+            <Route element={<DashboardLayout />}>
+              <Route path="/profile" element={<Profile />} />
             </Route>
           </Route>
 

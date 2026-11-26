@@ -1,11 +1,14 @@
 import { NavLink } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
-import { NAV_ITEMS } from "../utils/navigation";
+import { NAV_ITEMS, PROFILE_NAV_ITEM } from "../utils/navigation";
 import Icon from "./common/Icon";
 
 export default function Sidebar() {
   const { user } = useAuth();
-  const items = NAV_ITEMS[user?.role?.toUpperCase()] || [];
+  const items = [
+    ...(NAV_ITEMS[user?.role?.toUpperCase()] || []),
+    PROFILE_NAV_ITEM,
+  ];
 
   return (
     <aside className="sidebar">

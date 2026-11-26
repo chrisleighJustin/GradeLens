@@ -3,6 +3,7 @@ import { useAuth } from "../context/useAuth";
 import Sidebar from "./Sidebar";
 import Icon from "./common/Icon";
 import "./DashboardLayout.css";
+import { displayName } from "../utils/user";
 
 export default function DashboardLayout() {
   const { user, logout } = useAuth();
@@ -22,7 +23,7 @@ export default function DashboardLayout() {
         </div>
 
         <div className="dash-user">
-          <span className="dash-user-name">{user?.name}</span>
+          <span className="dash-user-name">{displayName(user)}</span>
           <span className="dash-role">{user?.role}</span>
           <button type="button" className="dash-logout" onClick={handleLogout}>
             <Icon name="logout" size={16} />

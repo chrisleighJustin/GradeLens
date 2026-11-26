@@ -1,33 +1,18 @@
-// Mock API requests until Spring Boot backend endpoints are connected
-export async function loginRequest(email, password) {
-  if (!email || !password) {
-    throw new Error("Please enter both email and password.");
-  }
+import { api } from "./client";
 
-  let role = "STUDENT";
-  if (email.includes("teacher") || email.includes("prof")) {
-    role = "TEACHER";
-  } else if (email.includes("admin")) {
-    role = "ADMIN";
-  }
+export const loginRequest = (email, password) =>
+  api("/auth/login", {
+    method: "POST",
+    body: { email, password },
+    auth: false,
+  });
 
-  return {
-    token: "mock-jwt-token-12345",
-    user: {
-      id: 1,
-      name: email.split("@")[0],
-      email: email,
-      role: role,
-    },
-  };
-}
+export const registerRequest = (form) =>
+  api("/auth/register", { method: "POST", body: form, auth: false });
 
-export async function registerRequest(formData) {
-  if (!formData.email || !formData.password) {
-    throw new Error("Please fill out all required fields.");
-  }
+export const fetchMe = () => api("/users/me");
 
-  return {
-    message: "Registration successful.",
-  };
-}
+export const updateMe = (body) => api("/users/me", { method: "PUT", body });
+
+export const changePasswordRequest = (body) =>
+  api("/users/me/password", { method: "PUT", body });

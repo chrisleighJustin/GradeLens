@@ -3,6 +3,8 @@ import { Save } from "lucide-react";
 export default function ProfileForm({
   formData,
   isEditing,
+  saving,
+  error,
   handleInputChange,
   handleSave,
 }) {
@@ -12,19 +14,29 @@ export default function ProfileForm({
 
       <form onSubmit={handleSave} className="profile-form">
         <div className="form-group">
-          <label htmlFor="fullName">Full Name</label>
+          <label htmlFor="firstName">First name</label>
           <input
-            id="fullName"
-            type="text"
-            name="fullName"
+            id="firstName"
+            name="firstName"
             disabled={!isEditing}
-            value={formData.fullName}
+            value={formData.firstName}
             onChange={handleInputChange}
+            required
           />
         </div>
-
         <div className="form-group">
-          <label htmlFor="email">Institutional Email</label>
+          <label htmlFor="lastName">Last name</label>
+          <input
+            id="lastName"
+            name="lastName"
+            disabled={!isEditing}
+            value={formData.lastName}
+            onChange={handleInputChange}
+            required
+          />
+        </div>
+        <div className="form-group full-width">
+          <label htmlFor="email">Email</label>
           <input
             id="email"
             type="email"
@@ -32,49 +44,30 @@ export default function ProfileForm({
             disabled={!isEditing}
             value={formData.email}
             onChange={handleInputChange}
+            required
           />
         </div>
-
-        <div className="form-group">
-          <label htmlFor="department">Department / College</label>
-          <input
-            id="department"
-            type="text"
-            name="department"
-            disabled={!isEditing}
-            value={formData.department}
-            onChange={handleInputChange}
-          />
-        </div>
-
-        <div className="form-group">
-          <label htmlFor="institutionId">ID Number</label>
-          <input
-            id="institutionId"
-            type="text"
-            name="institutionId"
-            disabled={true}
-            value={formData.institutionId}
-          />
-        </div>
-
         <div className="form-group full-width">
-          <label htmlFor="bio">Bio / Focus Area</label>
-          <textarea
-            id="bio"
-            name="bio"
-            rows="3"
-            disabled={!isEditing}
-            value={formData.bio}
-            onChange={handleInputChange}
-          ></textarea>
+          <label htmlFor="role">Assigned role</label>
+          <input id="role" disabled value={formData.role} readOnly />
         </div>
+
+        {error && (
+          <div
+            className="form-group full-width"
+            role="alert"
+            style={{ color: "#b42318" }}
+          >
+            {error}
+          </div>
+        )}
 
         {isEditing && (
           <div className="form-actions">
             <button
               type="submit"
               className="save-button"
+              disabled={saving}
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -82,7 +75,7 @@ export default function ProfileForm({
               }}
             >
               <Save className="icon-xs" />
-              Save Changes
+              {saving ? "Saving…" : "Save Changes"}
             </button>
           </div>
         )}
