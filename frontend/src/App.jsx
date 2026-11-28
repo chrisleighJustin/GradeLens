@@ -4,6 +4,7 @@ import {
   Route,
   Navigate,
 } from "react-router-dom";
+import Notifications from "./pages/student/Notifications";
 import { AuthProvider } from "./context/AuthContext";
 import RoleRoute from "./components/RoleRoute";
 import DashboardLayout from "./components/DashboardLayout";
@@ -35,6 +36,7 @@ export default function App() {
           <Route element={<RoleRoute allow={["STUDENT"]} />}>
             <Route element={<DashboardLayout />}>
               <Route path="/student/dashboard" element={<StudentDashboard />} />
+              <Route path="/student/notifications" element={<Notifications />} />
             </Route>
           </Route>
 
