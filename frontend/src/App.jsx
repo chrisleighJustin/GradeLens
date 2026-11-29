@@ -12,6 +12,7 @@ import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
 import TeacherDashboard from "./pages/teacher/TeacherDashboard";
 import Rubrics from "./pages/teacher/Rubrics";
+import Assignments from "./pages/teacher/Assignments";
 import StudentDashboard from "./pages/student/StudentDashboard";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -31,6 +32,7 @@ export default function App() {
             <Route element={<DashboardLayout />}>
               <Route path="/teacher/dashboard" element={<TeacherDashboard />} />
               <Route path="/teacher/rubrics" element={<Rubrics />} />
+              <Route path="/teacher/assignments" element={<Assignments />} />
             </Route>
           </Route>
 

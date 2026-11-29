@@ -1,0 +1,17 @@
+.as-textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+.as-preview {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 13px;
+  color: #475569;
+}
+.as-overdue {
+  background: #fef3f2;
+  color: #b42318;
+}
