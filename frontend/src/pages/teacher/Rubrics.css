@@ -71,3 +71,16 @@
 .rb-btn-ghost:hover:not(:disabled) {
   color: #b42318;
 }
+.rb-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rb-btn-link {
+  background: transparent;
+  color: #64748b;
+}
+.rb-btn-link:hover:not(:disabled) {
+  color: #1f7a6d;
+}

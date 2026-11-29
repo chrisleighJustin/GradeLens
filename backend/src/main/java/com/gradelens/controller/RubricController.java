@@ -15,6 +15,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
 
 @RestController
 @RequestMapping("/api/rubrics")
@@ -38,6 +41,21 @@ public class RubricController {
     public List<RubricResponse> findMine(@AuthenticationPrincipal Jwt jwt) {
         requireTeacher(jwt);
         return rubricService.findMine(Long.valueOf(jwt.getSubject()));
+    }
+
+        @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id) {
+        requireTeacher(jwt);
+        rubricService.delete(Long.valueOf(jwt.getSubject()), id);
+    }
+
+        @PutMapping("/{id}")
+    public RubricResponse update(@AuthenticationPrincipal Jwt jwt,
+                                 @PathVariable Long id,
+                                 @Valid @RequestBody RubricRequest request) {
+        requireTeacher(jwt);
+        return rubricService.update(Long.valueOf(jwt.getSubject()), id, request);
     }
 
     // only teachers may use these endpoints

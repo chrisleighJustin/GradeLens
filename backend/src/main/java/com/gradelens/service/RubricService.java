@@ -53,6 +53,38 @@ public class RubricService {
                 .stream().map(this::toResponse).toList();
     }
 
+    @Transactional
+    public void delete(Long teacherId, Long rubricId) {
+        rubricRepository.delete(findOwned(teacherId, rubricId));
+    }
+
+        @Transactional
+    public RubricResponse update(Long teacherId, Long rubricId, RubricRequest request) {
+        Rubric rubric = findOwned(teacherId, rubricId);
+        rubric.setRubricName(request.rubricName().trim());
+        rubric.setDescription(blankToNull(request.description()));
+
+        rubric.getCriteria().clear();
+        for (CriterionRequest c : request.criteria()) {
+            RubricCriterion criterion = new RubricCriterion();
+            criterion.setCriterionName(c.criterionName().trim());
+            criterion.setDescription(blankToNull(c.description()));
+            criterion.setMaxPoints(c.maxPoints());
+            rubric.addCriterion(criterion);
+        }
+        return toResponse(rubricRepository.save(rubric));
+    }
+
+    // finds a rubric and makes sure it belongs to this teacher
+    private Rubric findOwned(Long teacherId, Long rubricId) {
+        Rubric rubric = rubricRepository.findById(rubricId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Rubric not found"));
+        if (!rubric.getTeacher().getId().equals(teacherId)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You can only manage your own rubrics");
+        }
+        return rubric;
+    }
+
     // total points = sum of every criterion's max points
     private RubricResponse toResponse(Rubric rubric) {
         List<CriterionResponse> criteria = rubric.getCriteria().stream()
