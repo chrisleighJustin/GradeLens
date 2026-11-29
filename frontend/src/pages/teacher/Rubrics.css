@@ -1,0 +1,73 @@
+.rb-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.rb-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+}
+.rb-input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  font-size: 14px;
+  color: #0f172a;
+}
+.rb-input:focus-visible {
+  outline: none;
+  border-color: #1f7a6d;
+  box-shadow: 0 0 0 3px rgba(31, 122, 109, 0.15);
+}
+.rb-criterion {
+  display: flex;
+  gap: 8px;
+}
+.rb-points {
+  width: 90px;
+  flex: none;
+}
+.rb-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+.rb-btn {
+  padding: 9px 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.rb-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.rb-btn-primary {
+  background: #1f7a6d;
+  color: #fff;
+}
+.rb-btn-primary:hover:not(:disabled) {
+  background: #19655a;
+}
+.rb-btn-outline {
+  border-color: #cbd5e1;
+  background: #fff;
+  color: #334155;
+}
+.rb-btn-outline:hover {
+  background: #f8fafc;
+}
+.rb-btn-ghost {
+  background: transparent;
+  color: #64748b;
+}
+.rb-btn-ghost:hover:not(:disabled) {
+  color: #b42318;
+}
