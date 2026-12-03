@@ -35,3 +35,5 @@ build/
 ### Local-only config (my MySQL profile) ###
 /config/
 
+### Student uploads ###
+uploads/

@@ -36,16 +36,18 @@
   border-bottom: 1px solid var(--slate-200);
 }
 
-.page-title {
-  font-size: 22px;
+.profile-page-header .page-title {
+  margin: 0;
+  font-size: 24px;
   font-weight: 700;
   letter-spacing: -0.02em;
+  color: var(--slate-900);
 }
 
-.page-subtitle {
+.profile-page-header .page-subtitle {
   font-size: 14px;
   color: var(--slate-500);
-  margin-top: 4px;
+  margin: 4px 0 0;
 }
 
 .status-banner {
@@ -112,8 +114,24 @@
 }
 
 .profile-name-row h2 {
+  margin: 0;
   font-size: 20px;
   font-weight: 700;
+  color: var(--slate-900);
+}
+
+.dept-text {
+  font-size: 14px;
+  color: var(--slate-600);
+  margin: 4px 0 0;
+}
+
+.meta-row {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--slate-500);
+  margin-top: 6px;
 }
 
 .role-badge {
@@ -124,20 +142,6 @@
   color: var(--slate-700);
   border: 1px solid var(--slate-300);
   border-radius: 4px;
-}
-
-.dept-text {
-  font-size: 14px;
-  color: var(--slate-500);
-  margin-top: 2px;
-}
-
-.meta-row {
-  display: flex;
-  gap: 12px;
-  font-size: 12px;
-  color: var(--slate-400);
-  margin-top: 6px;
 }
 
 /* Tabs */
@@ -185,10 +189,11 @@
 }
 
 .section-title {
+  margin: 0 0 16px;
   font-size: 15px;
   font-weight: 600;
+  color: var(--slate-900);
   padding-bottom: 12px;
-  margin-bottom: 16px;
   border-bottom: 1px solid var(--slate-100);
 }
 
@@ -209,7 +214,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--slate-500);
+  color: var(--slate-600);
 }
 
 .stat-val {
@@ -244,12 +249,15 @@
 
 .form-group input,
 .form-group textarea {
+  box-sizing: border-box;
   width: 100%;
   padding: 9px 12px;
   border: 1px solid var(--slate-300);
   border-radius: 6px;
   font-size: 14px;
   font-family: inherit;
+  color: var(--slate-900);
+  background-color: #ffffff;
   outline: none;
 }
 
