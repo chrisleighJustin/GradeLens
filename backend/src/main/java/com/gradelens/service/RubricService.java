@@ -1,5 +1,6 @@
 package com.gradelens.service;
 
+import com.gradelens.repository.AssignmentRepository;
 import com.gradelens.dto.CriterionRequest;
 import com.gradelens.dto.CriterionResponse;
 import com.gradelens.dto.RubricRequest;
@@ -21,10 +22,14 @@ public class RubricService {
 
     private final RubricRepository rubricRepository;
     private final UserRepository userRepository;
+    private final AssignmentRepository assignmentRepository;
 
-    public RubricService(RubricRepository rubricRepository, UserRepository userRepository) {
+    public RubricService(RubricRepository rubricRepository,
+            UserRepository userRepository,
+            AssignmentRepository assignmentRepository) {
         this.rubricRepository = rubricRepository;
         this.userRepository = userRepository;
+        this.assignmentRepository = assignmentRepository;
     }
 
     @Transactional
@@ -55,10 +60,15 @@ public class RubricService {
 
     @Transactional
     public void delete(Long teacherId, Long rubricId) {
-        rubricRepository.delete(findOwned(teacherId, rubricId));
+        Rubric rubric = findOwned(teacherId, rubricId);
+        if (assignmentRepository.existsByRubricId(rubricId)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "This rubric is used by an assignment, so it can't be deleted");
+        }
+        rubricRepository.delete(rubric);
     }
 
-        @Transactional
+    @Transactional
     public RubricResponse update(Long teacherId, Long rubricId, RubricRequest request) {
         Rubric rubric = findOwned(teacherId, rubricId);
         rubric.setRubricName(request.rubricName().trim());
