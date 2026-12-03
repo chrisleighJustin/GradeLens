@@ -8,4 +8,6 @@ public interface AssignmentRepository extends JpaRepository<Assignment, Long> {
     List<Assignment> findByTeacherIdOrderByCreatedAtDesc(Long teacherId);
 
     boolean existsByRubricId(Long rubricId);
+
+    List<Assignment> findAllByOrderByDueDateAsc();
 }

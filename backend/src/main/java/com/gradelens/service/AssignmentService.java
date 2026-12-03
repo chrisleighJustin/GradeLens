@@ -1,5 +1,6 @@
 package com.gradelens.service;
 
+import com.gradelens.repository.SubmissionRepository;
 import com.gradelens.dto.AssignmentRequest;
 import com.gradelens.dto.AssignmentResponse;
 import com.gradelens.entity.Assignment;
@@ -24,13 +25,16 @@ public class AssignmentService {
     private final AssignmentRepository assignmentRepository;
     private final RubricRepository rubricRepository;
     private final UserRepository userRepository;
+    private final SubmissionRepository submissionRepository;
 
     public AssignmentService(AssignmentRepository assignmentRepository,
             RubricRepository rubricRepository,
-            UserRepository userRepository) {
+            UserRepository userRepository,
+            SubmissionRepository submissionRepository) { // NEW
         this.assignmentRepository = assignmentRepository;
         this.rubricRepository = rubricRepository;
         this.userRepository = userRepository;
+        this.submissionRepository = submissionRepository; // NEW
     }
 
     @Transactional
@@ -64,7 +68,12 @@ public class AssignmentService {
 
     @Transactional
     public void delete(Long teacherId, Long assignmentId) {
-        assignmentRepository.delete(findOwned(teacherId, assignmentId));
+        Assignment assignment = findOwned(teacherId, assignmentId);
+        if (submissionRepository.existsByAssignmentId(assignmentId)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "Students have already submitted work for this assignment, so it can't be deleted");
+        }
+        assignmentRepository.delete(assignment);
     }
 
     // copies the request onto the assignment and links the chosen rubric
