@@ -4,6 +4,7 @@ import {
   Route,
   Navigate,
 } from "react-router-dom";
+import StudentAssignments from "./pages/student/Assignments";
 import Notifications from "./pages/student/Notifications";
 import { AuthProvider } from "./context/AuthContext";
 import RoleRoute from "./components/RoleRoute";
@@ -12,6 +13,7 @@ import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
 import TeacherDashboard from "./pages/teacher/TeacherDashboard";
 import Rubrics from "./pages/teacher/Rubrics";
+import Assignments from "./pages/teacher/Assignments";
 import StudentDashboard from "./pages/student/StudentDashboard";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -31,6 +33,7 @@ export default function App() {
             <Route element={<DashboardLayout />}>
               <Route path="/teacher/dashboard" element={<TeacherDashboard />} />
               <Route path="/teacher/rubrics" element={<Rubrics />} />
+              <Route path="/teacher/assignments" element={<Assignments />} />
             </Route>
           </Route>
 
@@ -38,6 +41,10 @@ export default function App() {
           <Route element={<RoleRoute allow={["STUDENT"]} />}>
             <Route element={<DashboardLayout />}>
               <Route path="/student/dashboard" element={<StudentDashboard />} />
+              <Route
+                path="/student/assignments"
+                element={<StudentAssignments />}
+              />
               <Route path="/student/notifications" element={<Notifications />} />
             </Route>
           </Route>

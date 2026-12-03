@@ -1,0 +1,52 @@
+.sa-criteria {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #475569;
+}
+.sa-overdue {
+  background: #fef3f2;
+  color: #b42318;
+}
+.sa-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+.sa-hint {
+  font-size: 12px;
+  color: #94a3b8;
+}
+.sa-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #334155;
+}
+.sa-submission {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: #f0fdf9;
+  border: 1px solid #99d5c9;
+  border-radius: 8px;
+}
+.sa-answer {
+  margin: 8px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #334155;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.sa-file {
+  padding-left: 0;
+  text-align: left;
+  word-break: break-all;
+}
+.sa-form {
+  margin-top: 14px;
+}
+.sa-missed {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: #b42318;
+}
