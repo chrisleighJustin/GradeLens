@@ -1,0 +1,135 @@
+.gr-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .gr-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gr-sub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gr-sub-item {
+  width: 100%;
+  text-align: left;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.gr-sub-item:hover {
+  border-color: #94a3b8;
+}
+
+.gr-sub-item.is-active {
+  border-color: #0f766e;
+  background: #f0fdfa;
+}
+
+.gr-sub-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.gr-answer-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 10px 0 16px;
+  white-space: pre-wrap;
+  font-size: 14px;
+  color: #1e293b;
+}
+
+.gr-criterion-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  background: #ffffff;
+}
+
+.gr-criterion-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.gr-score-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.gr-score-input {
+  width: 84px;
+  padding: 6px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.gr-textarea {
+  width: 100%;
+  min-height: 64px;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  resize: vertical;
+}
+
+.gr-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.gr-btn-group {
+  display: flex;
+  gap: 10px;
+}
+
+.gr-badge-released {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.gr-badge-draft {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.gr-success {
+  background: #dcfce7;
+  color: #166534;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  font-size: 14px;
+}

@@ -1,0 +1,129 @@
+.st-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.st-search {
+  flex: 1;
+  min-width: 240px;
+  max-width: 380px;
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.st-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.st-filter-btn {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.st-filter-btn.is-active {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+
+.st-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.st-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.st-table th {
+  text-align: left;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.st-table td {
+  padding: 12px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.st-row {
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.st-row:hover {
+  background: #f8fafc;
+}
+
+.st-avg-cell {
+  min-width: 140px;
+}
+
+.st-avg-top {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.st-pill-ok {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.st-pill-warn {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.st-pill-muted {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.st-detail-cell {
+  background: #f8fafc;
+  padding: 14px 18px !important;
+}
+
+.st-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.st-detail-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.st-detail-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
