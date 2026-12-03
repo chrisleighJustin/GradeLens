@@ -18,6 +18,15 @@ import StudentDashboard from "./pages/student/StudentDashboard";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Profile from "./pages/profile/Profile";
+import MyGrades from "./pages/student/MyGrades";
+import Feedback from "./pages/student/Feedback";
+import Grading from "./pages/teacher/Grading";
+import Students from "./pages/teacher/Students";
+import AdminUsers from "./pages/admin/Users";
+import AdminClasses from "./pages/admin/Classes";
+import AdminReports from "./pages/admin/Reports";
+import AdminSettings from "./pages/admin/Settings";
+import GradeExport from "./pages/teacher/GradeExport";
 
 export default function App() {
   return (
@@ -34,25 +43,34 @@ export default function App() {
               <Route path="/teacher/dashboard" element={<TeacherDashboard />} />
               <Route path="/teacher/rubrics" element={<Rubrics />} />
               <Route path="/teacher/assignments" element={<Assignments />} />
+              <Route path="/teacher/grading" element={<Grading />} />
+              <Route path="/teacher/students" element={<Students />} />
+              <Route path="/teacher/exports" element={<GradeExport />} />
             </Route>
           </Route>
 
           {/* Student Routes */}
           <Route element={<RoleRoute allow={["STUDENT"]} />}>
-            <Route element={<DashboardLayout />}>
-              <Route path="/student/dashboard" element={<StudentDashboard />} />
-              <Route
-                path="/student/assignments"
-                element={<StudentAssignments />}
-              />
-              <Route path="/student/notifications" element={<Notifications />} />
-            </Route>
+          <Route element={<DashboardLayout />}>
+          <Route path="/student/dashboard" element={<StudentDashboard />} />
+          <Route
+            path="/student/assignments"
+            element={<StudentAssignments />}
+          />
+          <Route path="/student/grades" element={<MyGrades />} />
+          <Route path="/student/feedback" element={<Feedback />} />
+          <Route path="/student/notifications" element={<Notifications />} />
           </Route>
+        </Route>
 
           {/* Admin Routes */}
           <Route element={<RoleRoute allow={["ADMIN"]} />}>
             <Route element={<DashboardLayout />}>
               <Route path="/admin/dashboard" element={<AdminDashboard />} />
+              <Route path="/admin/users" element={<AdminUsers />} />
+              <Route path="/admin/classes" element={<AdminClasses />} />
+              <Route path="/admin/reports" element={<AdminReports />} />
+              <Route path="/admin/settings" element={<AdminSettings />} />
             </Route>
           </Route>
 
