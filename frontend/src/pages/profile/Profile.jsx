@@ -38,6 +38,7 @@ export default function Profile() {
   });
   const [pwError, setPwError] = useState("");
   const [pwSaving, setPwSaving] = useState(false);
+  const [showPwModal, setShowPwModal] = useState(false);
 
   function flash(message) {
     setSaveStatus(message);
@@ -81,10 +82,12 @@ export default function Profile() {
   async function handlePassword(e) {
     e.preventDefault();
     setPwError("");
-    if (pw.newPassword.length < 8)
+    if (pw.newPassword.length < 8) {
       return setPwError("New password must be at least 8 characters.");
-    if (pw.newPassword !== pw.confirm)
+    }
+    if (pw.newPassword !== pw.confirm) {
       return setPwError("New passwords do not match.");
+    }
     setPwSaving(true);
     try {
       await changePasswordRequest({
@@ -92,7 +95,7 @@ export default function Profile() {
         newPassword: pw.newPassword,
       });
       setPw({ currentPassword: "", newPassword: "", confirm: "" });
-      flash("Password changed.");
+      setShowPwModal(true);
     } catch (err) {
       setPwError(err.message);
     } finally {
@@ -261,13 +264,46 @@ export default function Profile() {
                   className="save-button"
                   disabled={pwSaving}
                 >
-                  {pwSaving ? "Updating…" : "Update password"}
+                  {pwSaving ? "Updating..." : "Update password"}
                 </button>
               </div>
             </form>
           </div>
         )}
       </div>
+
+      {showPwModal && (
+        <div
+          className="pw-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="pw-modal-title"
+          onClick={() => setShowPwModal(false)}
+        >
+          <div
+            className="pw-modal-card"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="pw-modal-icon">
+              <CheckCircle2 size={28} />
+            </div>
+            <h3 id="pw-modal-title" className="pw-modal-title">
+              Password Changed
+            </h3>
+            <p className="pw-modal-text">
+              Your password has been updated successfully. Use your new
+              password the next time you sign in.
+            </p>
+            <button
+              type="button"
+              className="save-button pw-modal-btn"
+              onClick={() => setShowPwModal(false)}
+            >
+              OK
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
