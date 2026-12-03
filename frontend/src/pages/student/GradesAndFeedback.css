@@ -1,0 +1,92 @@
+.sg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sg-table-wrap {
+  overflow-x: auto;
+}
+
+.sg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.sg-table th,
+.sg-table td {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.sg-table th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #64748b;
+}
+
+.sg-score {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f766e;
+}
+
+.sg-badge-pass {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.sg-badge-warn {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.sg-link {
+  color: #0f766e;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.sg-link:hover {
+  text-decoration: underline;
+}
+
+.sg-overall {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  background: #f0fdfa;
+  border-left: 3px solid #0d9488;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #134e4a;
+}
+
+.sg-criterion {
+  border-top: 1px solid #e2e8f0;
+  padding: 12px 0;
+}
+
+.sg-criterion:first-child {
+  border-top: none;
+  padding-top: 2px;
+}
+
+.sg-criterion-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.sg-comment {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #334155;
+}
