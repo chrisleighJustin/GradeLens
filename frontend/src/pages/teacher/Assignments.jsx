@@ -9,8 +9,9 @@ import {
 } from "../../api/assignments";
 import "./Rubrics.css";
 import "./Assignments.css";
+import { fetchTeacherClasses } from "../../api/teacherClasses";
 
-const emptyForm = { title: "", description: "", rubricId: "", dueDate: "" };
+const emptyForm = { title: "", description: "", rubricId: "", classId: "", dueDate: "" };
 
 function formatDue(iso) {
   return new Date(iso).toLocaleString([], {
@@ -22,6 +23,7 @@ function formatDue(iso) {
 export default function Assignments() {
   const [assignments, setAssignments] = useState([]);
   const [rubrics, setRubrics] = useState([]);
+  const [classes, setClasses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -32,10 +34,11 @@ export default function Assignments() {
   const formRef = useRef(null);
 
   useEffect(() => {
-    Promise.all([fetchAssignments(), fetchRubrics()])
-      .then(([a, r]) => {
+    Promise.all([fetchAssignments(), fetchRubrics(), fetchTeacherClasses()])
+      .then(([a, r, c]) => {
         setAssignments(a);
         setRubrics(r);
+        setClasses(c);
       })
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
@@ -58,6 +61,7 @@ export default function Assignments() {
       title: a.title,
       description: a.description || "",
       rubricId: String(a.rubricId),
+      classId: a.classId ? String(a.classId) : "",
       dueDate: a.dueDate.slice(0, 16), // format the datetime-local input needs
     });
     setFormError("");
@@ -87,6 +91,10 @@ export default function Assignments() {
       setFormError("Choose a rubric to apply.");
       return;
     }
+    if (!form.classId) {
+      setFormError("Choose a class for this assignment.");
+      return;
+    }
     if (!form.dueDate) {
       setFormError("Set a due date.");
       return;
@@ -96,6 +104,7 @@ export default function Assignments() {
       title: form.title.trim(),
       description: form.description.trim(),
       rubricId: Number(form.rubricId),
+      classId: Number(form.classId),
       dueDate: form.dueDate,
     };
 
@@ -137,7 +146,9 @@ export default function Assignments() {
         <p className="rb-empty">Loading…</p>
       ) : assignments.length === 0 ? (
         <Panel>
-          <p className="rb-empty">No assignments yet.</p>
+          <p className="rb-empty">
+            No assignments yet. Join a class to see its assignments.
+          </p>
         </Panel>
       ) : (
         assignments.map((a) => {
@@ -166,7 +177,8 @@ export default function Assignments() {
                 </span>
               </div>
               <span className="dl-sub">
-                Rubric: {a.rubricName} · Due {formatDue(a.dueDate)}
+                Class: {a.classCode ? `${a.classCode} — ${a.className}` : "None"} · Rubric:{" "}
+                {a.rubricName} · Due {formatDue(a.dueDate)}
               </span>
               {a.description && <p className="dl-comment">{a.description}</p>}
             </Panel>
@@ -238,6 +250,28 @@ export default function Assignments() {
                   .join(", ")}
               </p>
             )}
+
+            <label className="rb-label" htmlFor="asClass">
+              Class
+            </label>
+            <select
+              id="asClass"
+              className="rb-input"
+              value={form.classId}
+              onChange={(e) => setField("classId", e.target.value)}
+              disabled={classes.length === 0}
+            >
+              <option value="">
+                {classes.length === 0
+                  ? "No classes yet. Create one first."
+                  : "Select a class"}
+              </option>
+              {classes.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.classCode} — {c.className} ({c.section})
+                </option>
+              ))}
+            </select>
 
             <label className="rb-label" htmlFor="asDue">
               Due date
