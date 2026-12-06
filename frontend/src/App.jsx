@@ -20,6 +20,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import Profile from "./pages/profile/Profile";
 import MyGrades from "./pages/student/MyGrades";
 import Feedback from "./pages/student/Feedback";
+import StudentClasses from "./pages/student/Classes";
 import Grading from "./pages/teacher/Grading";
 import Students from "./pages/teacher/Students";
 import TeacherClasses from "./pages/teacher/Classes";
@@ -62,6 +63,7 @@ export default function App() {
           <Route path="/student/grades" element={<MyGrades />} />
           <Route path="/student/feedback" element={<Feedback />} />
           <Route path="/student/notifications" element={<Notifications />} />
+          <Route path="/student/classes" element={<StudentClasses />} />
           </Route>
         </Route>
 
