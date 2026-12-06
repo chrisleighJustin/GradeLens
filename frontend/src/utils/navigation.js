@@ -21,6 +21,7 @@ export const NAV_ITEMS = {
   ],
   [ROLES.STUDENT]: [
     { label: "Dashboard", to: "/student/dashboard", icon: "home", end: true },
+    { label: "Classes", to: "/student/classes", icon: "book" },
     { label: "Assignments", to: "/student/assignments", icon: "file" },
     { label: "My Grades", to: "/student/grades", icon: "chart" },
     { label: "Feedback", to: "/student/feedback", icon: "message" },
