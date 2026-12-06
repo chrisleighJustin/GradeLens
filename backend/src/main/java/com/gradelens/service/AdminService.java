@@ -38,6 +38,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 @Service
+
 public class AdminService {
 
     private final UserRepository userRepository;
@@ -49,6 +50,7 @@ public class AdminService {
     private final SchoolClassRepository schoolClassRepository;
     private final ClassEnrollmentRepository classEnrollmentRepository;
     private final SystemSettingRepository systemSettingRepository;
+    private final JoinCodeGenerator joinCodeGenerator;
 
     public AdminService(
             UserRepository userRepository,
@@ -59,7 +61,8 @@ public class AdminService {
             GradeRepository gradeRepository,
             SchoolClassRepository schoolClassRepository,
             ClassEnrollmentRepository classEnrollmentRepository,
-            SystemSettingRepository systemSettingRepository) {
+            SystemSettingRepository systemSettingRepository,
+            JoinCodeGenerator joinCodeGenerator) {              
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
         this.rubricRepository = rubricRepository;
@@ -69,6 +72,7 @@ public class AdminService {
         this.schoolClassRepository = schoolClassRepository;
         this.classEnrollmentRepository = classEnrollmentRepository;
         this.systemSettingRepository = systemSettingRepository;
+        this.joinCodeGenerator = joinCodeGenerator;             
     }
 
     // --- OVERVIEW ---
@@ -202,6 +206,7 @@ public class AdminService {
 
         SchoolClass sc = new SchoolClass();
         sc.setClassCode(req.classCode().trim().toUpperCase());
+        sc.setJoinCode(joinCodeGenerator.generateUnique());
         sc.setClassName(req.className().trim());
         sc.setSection(req.section() == null || req.section().isBlank() ? "Section A" : req.section().trim());
         sc.setTerm(req.term() == null || req.term().isBlank() ? "AY 2026-2027 · 1st Sem" : req.term().trim());
@@ -266,6 +271,7 @@ public class AdminService {
         return new AdminClassResponse(
                 sc.getId(),
                 sc.getClassCode(),
+                sc.getJoinCode(),
                 sc.getClassName(),
                 sc.getSection(),
                 sc.getTerm(),
