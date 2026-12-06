@@ -15,5 +15,7 @@ public record StudentAssignmentResponse(
         String rubricName,
         BigDecimal totalPoints,
         List<CriterionResponse> criteria,
-        SubmissionResponse submission) {
+        SubmissionResponse submission,
+        String classCode,
+        String className) {
 }

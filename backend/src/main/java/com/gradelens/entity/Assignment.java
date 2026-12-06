@@ -33,6 +33,11 @@ public class Assignment {
     @JoinColumn(name = "rubric_id", nullable = false)
     private Rubric rubric;
 
+    // the class this assignment belongs to; only students enrolled in it can see it
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "class_id")
+    private SchoolClass schoolClass;
+
     @Column(nullable = false, length = 150)
     private String title;
 
@@ -108,5 +113,13 @@ public class Assignment {
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
+    }
+
+    public SchoolClass getSchoolClass() {
+    return schoolClass;
+    }
+
+    public void setSchoolClass(SchoolClass schoolClass) {
+    this.schoolClass = schoolClass;
     }
 }

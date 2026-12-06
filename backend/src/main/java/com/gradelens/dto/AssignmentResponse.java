@@ -13,5 +13,8 @@ public record AssignmentResponse(
         LocalDateTime createdAt,
         Long rubricId,
         String rubricName,
-        BigDecimal totalPoints) {
+        BigDecimal totalPoints,
+        Long classId,
+        String classCode,
+        String className) {
 }
