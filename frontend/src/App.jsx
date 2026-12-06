@@ -22,6 +22,7 @@ import MyGrades from "./pages/student/MyGrades";
 import Feedback from "./pages/student/Feedback";
 import Grading from "./pages/teacher/Grading";
 import Students from "./pages/teacher/Students";
+import TeacherClasses from "./pages/teacher/Classes";
 import AdminUsers from "./pages/admin/Users";
 import AdminClasses from "./pages/admin/Classes";
 import AdminReports from "./pages/admin/Reports";
@@ -46,6 +47,7 @@ export default function App() {
               <Route path="/teacher/grading" element={<Grading />} />
               <Route path="/teacher/students" element={<Students />} />
               <Route path="/teacher/exports" element={<GradeExport />} />
+              <Route path="/teacher/classes" element={<TeacherClasses />} />
             </Route>
           </Route>
 
