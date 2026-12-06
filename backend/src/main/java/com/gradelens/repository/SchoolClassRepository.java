@@ -10,4 +10,6 @@ public interface SchoolClassRepository extends JpaRepository<SchoolClass, Long> 
     boolean existsByJoinCode(String joinCode);
 
     List<SchoolClass> findByJoinCodeIsNull();
+
+    List<SchoolClass> findByTeacherIdOrderByCreatedAtDesc(Long teacherId);
 }   
