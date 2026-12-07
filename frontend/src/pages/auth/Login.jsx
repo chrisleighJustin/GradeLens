@@ -74,7 +74,7 @@ export default function Login() {
           />
         </div>
 
-        <div className="field">
+                  <div className="field">
           <label htmlFor="password">Password</label>
           <div className="input-wrap">
             <input
@@ -96,6 +96,11 @@ export default function Login() {
             >
               {showPassword ? "Hide" : "Show"}
             </button>
+          </div>
+          <div className="auth-forgot-row">
+            <Link className="auth-link" to="/forgot-password">
+              Forgot password?
+            </Link>
           </div>
         </div>
 

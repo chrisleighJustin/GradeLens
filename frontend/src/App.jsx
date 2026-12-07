@@ -11,6 +11,8 @@ import RoleRoute from "./components/RoleRoute";
 import DashboardLayout from "./components/DashboardLayout";
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
+import ForgotPassword from "./pages/auth/ForgotPassword";
+import ResetPassword from "./pages/auth/ResetPassword";
 import TeacherDashboard from "./pages/teacher/TeacherDashboard";
 import Rubrics from "./pages/teacher/Rubrics";
 import Assignments from "./pages/teacher/Assignments";
@@ -38,6 +40,8 @@ export default function App() {
           <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
 
           {/* Teacher Routes */}
           <Route element={<RoleRoute allow={["TEACHER"]} />}>
