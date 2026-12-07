@@ -343,3 +343,40 @@
     transition: none !important;
   }
 }
+
+.auth-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.auth-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-underline-offset: 3px;
+}
+.auth-link:hover {
+  color: var(--focus);
+}
+
+.auth-shell .form-success {
+  padding: 12px 14px;
+  border: 1px solid rgba(31, 122, 109, 0.35);
+  border-radius: 8px;
+  background: rgba(31, 122, 109, 0.08);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.reset-code-value {
+  display: block;
+  margin-top: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--focus);
+}
