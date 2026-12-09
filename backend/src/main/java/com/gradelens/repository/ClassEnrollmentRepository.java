@@ -13,4 +13,5 @@ public interface ClassEnrollmentRepository extends JpaRepository<ClassEnrollment
     long countBySchoolClassId(Long classId);
 
     List<ClassEnrollment> findByStudentIdOrderByEnrolledAtDesc(Long studentId);
+    List<ClassEnrollment> findBySchoolClassTeacherId(Long teacherId);
 }

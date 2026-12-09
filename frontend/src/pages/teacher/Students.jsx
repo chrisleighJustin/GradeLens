@@ -43,7 +43,7 @@ export default function Students() {
     {
       label: "Total Students",
       value: loading ? "—" : students.length,
-      hint: "Registered student accounts",
+      hint: "Enrolled in your classes",
     },
     {
       label: "Active Submitters",
