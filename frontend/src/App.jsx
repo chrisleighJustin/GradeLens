@@ -11,6 +11,8 @@ import RoleRoute from "./components/RoleRoute";
 import DashboardLayout from "./components/DashboardLayout";
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
+import ForgotPassword from "./pages/auth/ForgotPassword";
+import ResetPassword from "./pages/auth/ResetPassword";
 import TeacherDashboard from "./pages/teacher/TeacherDashboard";
 import Rubrics from "./pages/teacher/Rubrics";
 import Assignments from "./pages/teacher/Assignments";
@@ -20,8 +22,10 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import Profile from "./pages/profile/Profile";
 import MyGrades from "./pages/student/MyGrades";
 import Feedback from "./pages/student/Feedback";
+import StudentClasses from "./pages/student/Classes";
 import Grading from "./pages/teacher/Grading";
 import Students from "./pages/teacher/Students";
+import TeacherClasses from "./pages/teacher/Classes";
 import AdminUsers from "./pages/admin/Users";
 import AdminClasses from "./pages/admin/Classes";
 import AdminReports from "./pages/admin/Reports";
@@ -36,6 +40,8 @@ export default function App() {
           <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
 
           {/* Teacher Routes */}
           <Route element={<RoleRoute allow={["TEACHER"]} />}>
@@ -46,6 +52,7 @@ export default function App() {
               <Route path="/teacher/grading" element={<Grading />} />
               <Route path="/teacher/students" element={<Students />} />
               <Route path="/teacher/exports" element={<GradeExport />} />
+              <Route path="/teacher/classes" element={<TeacherClasses />} />
             </Route>
           </Route>
 
@@ -60,6 +67,7 @@ export default function App() {
           <Route path="/student/grades" element={<MyGrades />} />
           <Route path="/student/feedback" element={<Feedback />} />
           <Route path="/student/notifications" element={<Notifications />} />
+          <Route path="/student/classes" element={<StudentClasses />} />
           </Route>
         </Route>
 

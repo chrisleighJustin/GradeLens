@@ -7,10 +7,12 @@ import com.gradelens.entity.Assignment;
 import com.gradelens.entity.AssignmentStatus;
 import com.gradelens.entity.Rubric;
 import com.gradelens.entity.RubricCriterion;
+import com.gradelens.entity.SchoolClass;
 import com.gradelens.entity.Submission;
 import com.gradelens.entity.SubmissionStatus;
 import com.gradelens.entity.User;
 import com.gradelens.repository.AssignmentRepository;
+import com.gradelens.repository.ClassEnrollmentRepository;
 import com.gradelens.repository.SubmissionRepository;
 import com.gradelens.repository.UserRepository;
 import java.math.BigDecimal;
@@ -37,25 +39,28 @@ public class SubmissionService {
     private final AssignmentRepository assignmentRepository;
     private final UserRepository userRepository;
     private final FileStorageService fileStorage;
+    private final ClassEnrollmentRepository classEnrollmentRepository;
 
     public SubmissionService(SubmissionRepository submissionRepository,
             AssignmentRepository assignmentRepository,
             UserRepository userRepository,
-            FileStorageService fileStorage) {
+            FileStorageService fileStorage,
+            ClassEnrollmentRepository classEnrollmentRepository) {
         this.submissionRepository = submissionRepository;
         this.assignmentRepository = assignmentRepository;
         this.userRepository = userRepository;
         this.fileStorage = fileStorage;
+        this.classEnrollmentRepository = classEnrollmentRepository;
     }
 
-    // every assignment, each with this student's own submission (if any)
+    // assignments from the classes this student has joined, each with their own submission (if any)
     @Transactional(readOnly = true)
     public List<StudentAssignmentResponse> findAssignmentsForStudent(Long studentId) {
         Map<Long, Submission> mine = new HashMap<>();
         for (Submission s : submissionRepository.findByStudentId(studentId)) {
             mine.put(s.getAssignment().getId(), s);
         }
-        return assignmentRepository.findAllByOrderByDueDateAsc().stream()
+        return assignmentRepository.findVisibleToStudent(studentId).stream()
                 .map(a -> toStudentResponse(a, mine.get(a.getId())))
                 .toList();
     }
@@ -68,6 +73,14 @@ public class SubmissionService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Student not found"));
         Assignment assignment = assignmentRepository.findById(assignmentId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Assignment not found"));
+
+        // a student can only submit to assignments from classes they have joined
+        SchoolClass assignmentClass = assignment.getSchoolClass();
+        if (assignmentClass == null || !classEnrollmentRepository
+                .existsBySchoolClassIdAndStudentId(assignmentClass.getId(), studentId)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN,
+                    "You are not enrolled in this assignment's class");
+        }
 
         if (assignment.getStatus() != AssignmentStatus.OPEN) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "This assignment is closed");
@@ -141,6 +154,7 @@ public class SubmissionService {
 
     private StudentAssignmentResponse toStudentResponse(Assignment a, Submission s) {
         Rubric rubric = a.getRubric();
+        SchoolClass sc = a.getSchoolClass();
         List<CriterionResponse> criteria = rubric.getCriteria().stream()
                 .map(c -> new CriterionResponse(c.getId(), c.getCriterionName(), c.getDescription(), c.getMaxPoints()))
                 .toList();
@@ -149,7 +163,9 @@ public class SubmissionService {
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
         return new StudentAssignmentResponse(a.getId(), a.getTitle(), a.getDescription(),
                 a.getDueDate(), a.getStatus(), rubric.getRubricName(), total, criteria,
-                s == null ? null : toResponse(s));
+                s == null ? null : toResponse(s),
+                sc == null ? null : sc.getClassCode(),
+                sc == null ? null : sc.getClassName());
     }
 
     private SubmissionResponse toResponse(Submission s) {

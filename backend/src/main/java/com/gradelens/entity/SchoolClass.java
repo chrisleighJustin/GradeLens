@@ -24,6 +24,9 @@ public class SchoolClass {
     @Column(name = "class_code", nullable = false, length = 30)
     private String classCode;
 
+    @Column(name = "join_code", unique = true, length = 6)
+    private String joinCode;
+
     @Column(name = "class_name", nullable = false, length = 120)
     private String className;
 
@@ -51,6 +54,8 @@ public class SchoolClass {
     public Long getId() { return id; }
     public String getClassCode() { return classCode; }
     public void setClassCode(String classCode) { this.classCode = classCode; }
+    public String getJoinCode() { return joinCode; }
+    public void setJoinCode(String joinCode) { this.joinCode = joinCode; }
     public String getClassName() { return className; }
     public void setClassName(String className) { this.className = className; }
     public String getSection() { return section; }

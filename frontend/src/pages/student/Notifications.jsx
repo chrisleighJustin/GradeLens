@@ -34,6 +34,7 @@ export default function Notifications() {
     try {
       const updated = await markNotificationRead(n.id);
       setItems((prev) => prev.map((x) => (x.id === n.id ? updated : x)));
+      window.dispatchEvent(new Event("notifications:changed"));
     } catch (err) {
       setError(err.message);
     }
@@ -43,6 +44,7 @@ export default function Notifications() {
     try {
       await markAllNotificationsRead();
       setItems(await fetchNotifications());
+      window.dispatchEvent(new Event("notifications:changed"));
     } catch (err) {
       setError(err.message);
     }
@@ -52,6 +54,7 @@ export default function Notifications() {
     try {
       const created = await sendTestNotification();
       setItems((prev) => [created, ...prev]);
+      window.dispatchEvent(new Event("notifications:changed"));
     } catch (err) {
       setError(err.message);
     }

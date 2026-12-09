@@ -2,39 +2,43 @@ package com.gradelens.service;
 
 import com.gradelens.dto.TeacherStudentResponse;
 import com.gradelens.entity.Assignment;
+import com.gradelens.entity.ClassEnrollment;
 import com.gradelens.entity.Grade;
 import com.gradelens.entity.GradeStatus;
 import com.gradelens.entity.Submission;
 import com.gradelens.entity.User;
 import com.gradelens.repository.AssignmentRepository;
+import com.gradelens.repository.ClassEnrollmentRepository;
 import com.gradelens.repository.GradeRepository;
 import com.gradelens.repository.SubmissionRepository;
-import com.gradelens.repository.UserRepository;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class TeacherStudentService {
 
-    private final UserRepository userRepository;
+    private final ClassEnrollmentRepository classEnrollmentRepository;
     private final AssignmentRepository assignmentRepository;
     private final SubmissionRepository submissionRepository;
     private final GradeRepository gradeRepository;
 
     public TeacherStudentService(
-            UserRepository userRepository,
+            ClassEnrollmentRepository classEnrollmentRepository,
             AssignmentRepository assignmentRepository,
             SubmissionRepository submissionRepository,
             GradeRepository gradeRepository) {
-        this.userRepository = userRepository;
+        this.classEnrollmentRepository = classEnrollmentRepository;
         this.assignmentRepository = assignmentRepository;
         this.submissionRepository = submissionRepository;
         this.gradeRepository = gradeRepository;
@@ -42,8 +46,24 @@ public class TeacherStudentService {
 
     @Transactional(readOnly = true)
     public List<TeacherStudentResponse> getStudentsForTeacher(Long teacherId) {
-        List<User> students = userRepository
-                .findByRoleRoleNameIgnoreCaseOrderByLastNameAscFirstNameAsc("STUDENT");
+        List<ClassEnrollment> enrollments = classEnrollmentRepository
+                .findBySchoolClassTeacherId(teacherId);
+
+        Map<Long, User> enrolledStudents = new LinkedHashMap<>();
+        Map<Long, Set<Long>> studentClassIds = new HashMap<>();
+
+        for (ClassEnrollment enrollment : enrollments) {
+            User student = enrollment.getStudent();
+            enrolledStudents.putIfAbsent(student.getId(), student);
+            studentClassIds
+                    .computeIfAbsent(student.getId(), k -> new HashSet<>())
+                    .add(enrollment.getSchoolClass().getId());
+        }
+
+        List<User> students = enrolledStudents.values().stream()
+                .sorted(Comparator.comparing(User::getLastName, String.CASE_INSENSITIVE_ORDER)
+                        .thenComparing(User::getFirstName, String.CASE_INSENSITIVE_ORDER))
+                .toList();
 
         List<Assignment> teacherAssignments = assignmentRepository.findAll().stream()
                 .filter(a -> a.getTeacher().getId().equals(teacherId))
@@ -70,6 +90,12 @@ public class TeacherStudentService {
 
         for (User student : students) {
             Map<Long, Submission> studentSubs = submissionsByStudent.getOrDefault(student.getId(), Map.of());
+            Set<Long> enrolledClassIds = studentClassIds.getOrDefault(student.getId(), Set.of());
+
+            List<Assignment> studentAssignments = teacherAssignments.stream()
+                    .filter(a -> a.getSchoolClass() != null
+                            && enrolledClassIds.contains(a.getSchoolClass().getId()))
+                    .toList();
 
             int submittedCount = 0;
             int gradedCount = 0;
@@ -77,7 +103,7 @@ public class TeacherStudentService {
             LocalDateTime lastSubmittedAt = null;
             List<TeacherStudentResponse.StudentAssignmentRow> rows = new ArrayList<>();
 
-            for (Assignment assignment : teacherAssignments) {
+            for (Assignment assignment : studentAssignments) {
                 Submission sub = studentSubs.get(assignment.getId());
                 Grade grade = sub != null ? gradesBySubmissionId.get(sub.getId()) : null;
 
@@ -117,7 +143,7 @@ public class TeacherStudentService {
                     student.getEmail(),
                     student.getAccountStatus().name(),
                     submittedCount,
-                    teacherAssignments.size(),
+                    studentAssignments.size(),
                     gradedCount,
                     avgPct,
                     lastSubmittedAt,

@@ -1,15 +1,17 @@
 package com.gradelens.service;
 
-import com.gradelens.repository.SubmissionRepository;
 import com.gradelens.dto.AssignmentRequest;
 import com.gradelens.dto.AssignmentResponse;
 import com.gradelens.entity.Assignment;
 import com.gradelens.entity.AssignmentStatus;
 import com.gradelens.entity.Rubric;
 import com.gradelens.entity.RubricCriterion;
+import com.gradelens.entity.SchoolClass;
 import com.gradelens.entity.User;
 import com.gradelens.repository.AssignmentRepository;
 import com.gradelens.repository.RubricRepository;
+import com.gradelens.repository.SchoolClassRepository;
+import com.gradelens.repository.SubmissionRepository;
 import com.gradelens.repository.UserRepository;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -26,15 +28,18 @@ public class AssignmentService {
     private final RubricRepository rubricRepository;
     private final UserRepository userRepository;
     private final SubmissionRepository submissionRepository;
+    private final SchoolClassRepository schoolClassRepository;
 
     public AssignmentService(AssignmentRepository assignmentRepository,
             RubricRepository rubricRepository,
             UserRepository userRepository,
-            SubmissionRepository submissionRepository) { // NEW
+            SubmissionRepository submissionRepository,
+            SchoolClassRepository schoolClassRepository) {
         this.assignmentRepository = assignmentRepository;
         this.rubricRepository = rubricRepository;
         this.userRepository = userRepository;
-        this.submissionRepository = submissionRepository; // NEW
+        this.submissionRepository = submissionRepository;
+        this.schoolClassRepository = schoolClassRepository;
     }
 
     @Transactional
@@ -76,9 +81,10 @@ public class AssignmentService {
         assignmentRepository.delete(assignment);
     }
 
-    // copies the request onto the assignment and links the chosen rubric
+    // copies the request onto the assignment and links the chosen rubric and class
     private void apply(Assignment assignment, Long teacherId, AssignmentRequest request) {
         assignment.setRubric(findOwnedRubric(teacherId, request.rubricId()));
+        assignment.setSchoolClass(findOwnedClass(teacherId, request.classId()));
         assignment.setTitle(request.title().trim());
         assignment.setDescription(blankToNull(request.description()));
         assignment.setDueDate(request.dueDate());
@@ -94,6 +100,16 @@ public class AssignmentService {
         return rubric;
     }
 
+    // a teacher can only post assignments to classes they teach
+    private SchoolClass findOwnedClass(Long teacherId, Long classId) {
+        SchoolClass sc = schoolClassRepository.findById(classId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Class not found"));
+        if (!sc.getTeacher().getId().equals(teacherId)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You can only use your own classes");
+        }
+        return sc;
+    }
+
     private Assignment findOwned(Long teacherId, Long assignmentId) {
         Assignment assignment = assignmentRepository.findById(assignmentId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Assignment not found"));
@@ -105,12 +121,16 @@ public class AssignmentService {
 
     private AssignmentResponse toResponse(Assignment a) {
         Rubric rubric = a.getRubric();
+        SchoolClass sc = a.getSchoolClass();
         BigDecimal total = rubric.getCriteria().stream()
                 .map(RubricCriterion::getMaxPoints)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
         return new AssignmentResponse(a.getId(), a.getTitle(), a.getDescription(),
                 a.getDueDate(), a.getStatus(), a.getCreatedAt(),
-                rubric.getId(), rubric.getRubricName(), total);
+                rubric.getId(), rubric.getRubricName(), total,
+                sc == null ? null : sc.getId(),
+                sc == null ? null : sc.getClassCode(),
+                sc == null ? null : sc.getClassName());
     }
 
     private String blankToNull(String value) {

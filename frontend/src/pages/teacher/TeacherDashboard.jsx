@@ -75,7 +75,7 @@ export default function TeacherDashboard() {
     {
       label: "Students",
       value: loading ? "—" : students.length,
-      hint: "Registered in system",
+      hint: "Enrolled in your classes",
     },
   ];
 

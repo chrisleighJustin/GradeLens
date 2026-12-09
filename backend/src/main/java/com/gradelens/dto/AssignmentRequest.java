@@ -12,5 +12,7 @@ public record AssignmentRequest(
 
         @NotNull(message = "Choose a rubric") Long rubricId,
 
+        @NotNull(message = "Choose a class") Long classId,
+
         @NotNull(message = "Due date is required") LocalDateTime dueDate) {
 }

@@ -6,6 +6,7 @@ import java.util.List;
 public record AdminClassResponse(
         Long id,
         String classCode,
+        String joinCode,
         String className,
         String section,
         String term,

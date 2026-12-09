@@ -17,9 +17,11 @@ export const NAV_ITEMS = {
     { label: "Grading", to: "/teacher/grading", icon: "check" },
     { label: "Students", to: "/teacher/students", icon: "users" },
     { label: "Grade Export", to: "/teacher/exports", icon: "download" },
+    { label: "Classes", to: "/teacher/classes", icon: "book" },
   ],
   [ROLES.STUDENT]: [
     { label: "Dashboard", to: "/student/dashboard", icon: "home", end: true },
+    { label: "Classes", to: "/student/classes", icon: "book" },
     { label: "Assignments", to: "/student/assignments", icon: "file" },
     { label: "My Grades", to: "/student/grades", icon: "chart" },
     { label: "Feedback", to: "/student/feedback", icon: "message" },

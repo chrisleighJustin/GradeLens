@@ -1,11 +1,15 @@
 package com.gradelens.controller;
 
 import com.gradelens.dto.AuthResponse;
+import com.gradelens.dto.ForgotPasswordRequest;
+import com.gradelens.dto.ForgotPasswordResponse;
 import com.gradelens.dto.LoginRequest;
 import com.gradelens.dto.RegisterRequest;
+import com.gradelens.dto.ResetPasswordRequest;
 import com.gradelens.dto.UserResponse;
 import com.gradelens.service.AuthService;
 import jakarta.validation.Valid;
+import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -32,5 +36,16 @@ public class AuthController {
     @PostMapping("/login")
     public AuthResponse login(@Valid @RequestBody LoginRequest request) {
         return authService.login(request);
+    }
+
+    @PostMapping("/forgot-password")
+    public ForgotPasswordResponse forgotPassword(@Valid @RequestBody ForgotPasswordRequest request) {
+        return authService.forgotPassword(request);
+    }
+
+    @PostMapping("/reset-password")
+    public Map<String, String> resetPassword(@Valid @RequestBody ResetPasswordRequest request) {
+        authService.resetPassword(request);
+        return Map.of("message", "Password has been reset. You can now sign in.");
     }
 }
